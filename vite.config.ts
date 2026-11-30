@@ -18,6 +18,10 @@ export default defineConfig({
       "@": path.resolve(__dirname, "src"),
     },
   },
+  server: {
+    host: "0.0.0.0",
+    allowedHosts: true,
+  },
   build: {
     outDir: "dist",
     target: "es2020",

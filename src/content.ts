@@ -92,8 +92,8 @@ const EN = {
   visit: 'Visit website',
   // realms
   realmsKicker: 'Chapter VI — Beyond the Narrow Sea',
-  realmsTitle: ['Four realms', 'beyond the sea.'],
-  realmsSub: 'This résumé is only one of the worlds I have built. Four more lie across the water — the same story, told in four different tongues.',
+  realmsTitle: ['Five realms', 'beyond the sea.'],
+  realmsSub: 'This résumé is only one of the worlds I have built. Five more lie across the water — the same story, told in five different worlds.',
   // contact
   contactKicker: 'Epilogue — The Rookery',
   contactTitle: ['Send', 'a raven.'],
@@ -178,8 +178,8 @@ const FA: Dict = {
   stronghold: 'دژ',
   visit: 'مشاهده سایت',
   realmsKicker: 'فصل ششم — آن‌سوی دریای باریک',
-  realmsTitle: ['چهار قلمرو', 'آن‌سوی دریا.'],
-  realmsSub: 'این رزومه فقط یکی از دنیاهایی است که ساخته‌ام. چهار دنیای دیگر آن‌سوی آب‌اند؛ همان داستان، به چهار زبان متفاوت.',
+  realmsTitle: ['پنج قلمرو', 'آن‌سوی دریا.'],
+  realmsSub: 'این رزومه فقط یکی از دنیاهایی است که ساخته‌ام. پنج دنیای دیگر آن‌سوی آب‌اند؛ همان داستان، در پنج دنیای متفاوت.',
   contactKicker: 'پایان‌پرده — لانهٔ کلاغ‌ها',
   contactTitle: ['یک کلاغ', 'بفرست.'],
   contactSub: 'کلاغ‌ها کندند، تلگرام سریع‌تر است. در هر صورت جواب می‌دهم.',
@@ -304,7 +304,7 @@ export const WORKS: { domain: string; cat: 'store' | 'corp'; accent: string; des
 
 /* ---------- The other pages of the site ("realms beyond the sea") ---------- */
 export const REALM_BASE = 'https://shynj2.github.io/shyn/';
-export type RealmId = 'garden' | 'cyber' | 'minimal' | 'game';
+export type RealmId = 'garden' | 'cyber' | 'minimal' | 'game' | 'ringworld';
 
 export const REALMS: Record<
   RealmId,
@@ -348,6 +348,19 @@ export const REALMS: Record<
     },
     chips: { en: ['A4 PDF résumé', 'Career chart', 'Skill rings', 'FA / EN'], fa: ['رزومه PDF در A4', 'نمودار مسیر شغلی', 'حلقه‌های مهارت', 'فارسی / انگلیسی'] },
     cta: { en: 'Open the minimal page', fa: 'دیدن صفحهٔ مینیمال' },
+  },
+  ringworld: {
+    path: './ringworld.html',
+    short: { en: 'Ringworld', fa: 'جهان حلقه‌ای' },
+    kicker: { en: 'Realm V — Beyond the stars', fa: 'قلمرو پنجم — آن‌سوی ستارگان' },
+    title: { en: ['The Ring', 'Beyond the Stars'], fa: ['حلقه‌ای', 'آن‌سوی ستارگان'] },
+    quote: { en: 'Every journey begins with a descent.', fa: 'هر سفر با فرود آغاز می‌شود.' },
+    body: {
+      en: 'A résumé on a monumental ringworld. Descend from orbit through the clouds and explore my story, skills and projects among the stars.',
+      fa: 'رزومه‌ای در جهانی حلقه‌ای و عظیم. از مدار، از میان ابرها فرود بیا و داستان، مهارت‌ها و پروژه‌های من را میان ستارگان کشف کن.',
+    },
+    chips: { en: ['3D world', 'Orbital descent', 'Cosmic audio', 'Interactive résumé'], fa: ['جهان سه‌بعدی', 'فرود از مدار', 'صدای کیهانی', 'رزومهٔ تعاملی'] },
+    cta: { en: 'Enter the Ringworld', fa: 'ورود به جهان حلقه‌ای' },
   },
   game: {
     path: 'game/',

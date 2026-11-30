@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "vite build && vite build -c vite.interstellar.config.ts",
+    "preview": "vite preview",
+    "dev:interstellar": "vite --open /interstellar.html",
+    "dev:ringworld": "vite --open /ringworld.html"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

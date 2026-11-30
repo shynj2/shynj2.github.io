@@ -6,6 +6,7 @@ import { BigTitle, EASE, Kicker, Reveal } from '../components/ui';
 import { scrollToId } from '../hooks/useSmoothScroll';
 import { cn } from '../utils/cn';
 import { cyberImg, gameImg, gardenImg, minimalImg } from '../assets/realmImages';
+import ringworldImg from '../assets/ringworld-portal.webp';
 
 const Container = ({ children, className }: { children: ReactNode; className?: string }) => (
   <div className={cn('mx-auto w-full max-w-[1320px] px-6 md:px-14', className)}>{children}</div>
@@ -89,7 +90,7 @@ function Copy({
         </ul>
       </Reveal>
       <Reveal delay={0.36} className="mt-8 flex flex-wrap items-center gap-4">
-        <a href={REALM_BASE + r.path} target="_blank" rel="noreferrer noopener" className={cn('btn', btnClass)}>
+        <a href={id === 'ringworld' ? r.path : REALM_BASE + r.path} target={id === 'ringworld' ? undefined : '_blank'} rel="noreferrer noopener" className={cn('btn', btnClass)}>
           {r.cta[lang]}
           <span aria-hidden>↗</span>
         </a>
@@ -385,12 +386,46 @@ function Game() {
   );
 }
 
+/* =============================== V · Ringworld =============================== */
+function Ringworld() {
+  const lang = useUI((s) => s.lang);
+  const r = REALMS.ringworld;
+  return (
+    <section id="realm-ringworld" data-chapter="9" className={cn(PANEL, 'realm-ringworld')}>
+      <Container className={GRID}>
+        <div className="lg:col-span-5">
+          <Copy
+            id="ringworld"
+            btnClass="btn-primary"
+            title={<Lines lines={r.title[lang]} className="h-display mt-6 !text-[clamp(2.1rem,3.6vw,3.6rem)]" lineClass={(i) => (i === 1 ? 'text-accent-grad' : 'text-metal')} />}
+            quote={<p className="border-s-2 border-[var(--accent)] ps-4 font-display text-[17px] italic leading-7 text-white/85">“{r.quote[lang]}”</p>}
+          />
+        </div>
+        <Reveal delay={0.1} className="lg:col-span-7">
+          <a href={r.path} aria-label={r.cta[lang]} className="ringworld-frame group mx-auto block max-w-[700px]">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[17px] bg-[#07090f]">
+              <Shot src={ringworldImg} alt={r.short[lang]} />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090a10]/60 via-transparent to-transparent" />
+              <span className="absolute bottom-5 start-5 font-cinzel text-[10px] tracking-[0.25em] text-[#ffdbb4]" dir="ltr">RINGWORLD · MMXXVI</span>
+            </div>
+            <div className="flex items-center justify-between gap-4 px-3.5 pb-2 pt-3.5 text-[12px] text-white/55" dir="ltr">
+              <span>ringworld.html</span>
+              <span className="text-[#e5b884]">✦ &nbsp; ORBITAL ARCHIVE</span>
+            </div>
+          </a>
+        </Reveal>
+      </Container>
+    </section>
+  );
+}
+
 /* =============================== Chapter VI =============================== */
 const ORDER: { id: RealmId; target: string; num: string }[] = [
   { id: 'garden', target: 'realm-garden', num: 'I' },
   { id: 'cyber', target: 'realm-cyber', num: 'II' },
   { id: 'minimal', target: 'realm-minimal', num: 'III' },
   { id: 'game', target: 'realm-game', num: 'IV' },
+  { id: 'ringworld', target: 'realm-ringworld', num: 'V' },
 ];
 
 export function Realms() {
@@ -427,6 +462,7 @@ export function Realms() {
       <Cyber />
       <Minimal />
       <Game />
+      <Ringworld />
     </>
   );
 }

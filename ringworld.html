@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Shayan Mirkhani — Ringworld</title>
+    <meta
+      name="description"
+      content="Monumental Ringworld environment for the résumé of Shayan Mirkhani — Web Designer, SEO Specialist and Digital Marketer."
+    />
+    <meta name="theme-color" content="#040507" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23040507'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='9' transform='rotate(-24 32 32)' fill='none' stroke='%23ffb36b' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23ffd9a8'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="loader" role="status" aria-live="polite">
+      <div class="loader__astrolabe" aria-hidden="true">
+        <div class="loader__ring loader__ring--outer"></div>
+        <div class="loader__ring loader__ring--inner"></div>
+        <div class="loader__core"></div>
+      </div>
+      <p class="loader__kicker">MEGASTRUCTURE TELEMETRY · INITIALIZING</p>
+      <p class="loader__label">Raising the Ringworld <span id="loader-pct">00</span>%</p>
+      <a class="loader__fallback" href="?view=static">Taking too long? Open the accessible lightweight version</a>
+    </div>
+
+    <header class="hud" id="hud">
+      <div class="hud__left">
+        <a class="hud__brand" href="#overview" data-return>
+          <span class="hud__sigil" aria-hidden="true"></span>
+          <span class="hud__brand-text">
+            <strong>Shayan Mirkhani</strong>
+            <small>Ringworld Archive · MMXXVI</small>
+          </span>
+        </a>
+      </div>
+
+      <div class="hud__center" aria-live="polite">
+        <p class="hud__loc">
+          <span class="hud__loc-kicker" id="loc-kicker">STAGE I · ORBITAL OVERLOOK</span>
+          <span id="loc-name">The Ring</span>
+          <span class="hud__loc-sep" aria-hidden="true">//</span>
+          <span id="loc-section">High Altitude</span>
+        </p>
+      </div>
+
+      <div class="hud__right">
+        <button type="button" class="hud__btn hud__btn--ghost" id="reset-view" hidden title="Re-align observer to trajectory (R)">
+          Re-align View
+        </button>
+        <div class="audio-console" role="group" aria-label="Cosmic ambient audio">
+          <button type="button" class="hud__btn audio-console__mute" id="audio-toggle" aria-pressed="false" title="Toggle deep cosmic audio">
+            <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span id="audio-label">Cosmic Audio</span>
+          </button>
+          <label class="audio-console__vol" aria-label="Cosmic audio volume">
+            <input type="range" id="audio-volume" min="0" max="100" value="62" step="1" />
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <!-- Orbital Descent & Altitude Instrument -->
+    <aside class="altimeter" id="altimeter" aria-hidden="true">
+      <div class="altimeter__readout">
+        <span class="altimeter__tag">ALT</span>
+        <strong id="alt-value">8.80</strong>
+        <span class="altimeter__unit">KM</span>
+      </div>
+      <div class="altimeter__track">
+        <span class="altimeter__fill" id="alt-fill"></span>
+        <i class="altimeter__tick" style="top: 0%" title="Orbital Overlook"></i>
+        <i class="altimeter__tick" style="top: 28%" title="Cloud Approach"></i>
+        <i class="altimeter__tick" style="top: 52%" title="Cloud Sea Transit"></i>
+        <i class="altimeter__tick" style="top: 76%" title="Sub-Cloud Emergence"></i>
+        <i class="altimeter__tick" style="top: 100%" title="Ringworld Surface"></i>
+      </div>
+      <span class="altimeter__stage" id="alt-stage">ORBIT</span>
+    </aside>
+
+    <!-- Navigation Dock -->
+    <nav class="dock" id="dock" aria-label="Ringworld sectors">
+      <button type="button" data-go="0" aria-current="true">
+        <span class="dock__idx">00</span>
+        <span class="dock__name">The Ring</span>
+        <small>Orbit</small>
+      </button>
+      <button type="button" data-go="1">
+        <span class="dock__idx">01</span>
+        <span class="dock__name">Observatory</span>
+        <small>About</small>
+      </button>
+      <button type="button" data-go="2">
+        <span class="dock__idx">02</span>
+        <span class="dock__name">The Array</span>
+        <small>Skills</small>
+      </button>
+      <button type="button" data-go="3">
+        <span class="dock__idx">03</span>
+        <span class="dock__name">Archive Gates</span>
+        <small>Projects</small>
+      </button>
+      <button type="button" data-go="4">
+        <span class="dock__idx">04</span>
+        <span class="dock__name">Waystones</span>
+        <small>Experience</small>
+      </button>
+      <button type="button" data-go="5">
+        <span class="dock__idx">05</span>
+        <span class="dock__name">The Relay</span>
+        <small>Contact</small>
+      </button>
+    </nav>
+
+    <p class="hint" id="hint" aria-hidden="true">
+      Scroll to descend from orbit · Drag 360° to inspect · WASD + Q/E to roam freely · Esc returns to orbit
+    </p>
+
+    <!-- Subtle astronomical reticle when hovering the brightest star -->
+    <div id="star-reticle" class="star-reticle" aria-hidden="true">
+      <span class="star-reticle__ring"></span>
+      <span class="star-reticle__label">ANOMALOUS STELLAR BEACON · LOCK TRAJECTORY</span>
+    </div>
+
+    <!-- Secret Cosmic Monument Return Interface (accessible ONLY via the Brightest Star FTL journey) -->
+    <div id="cosmic-ui" class="cosmic-ui" hidden aria-hidden="true">
+      <div class="cosmic-ui__header">
+        <p class="cosmic-ui__kicker">BEYOND THE KNOWN ARCH · DEEP INTERGALACTIC SANCTUARY</p>
+        <p class="cosmic-ui__sub">Drag to orbit the celestial monument · Scroll or WASD to inspect</p>
+      </div>
+      <button type="button" class="cosmic-ui__return" id="cosmic-return">
+        <span class="cosmic-ui__return-icon" aria-hidden="true">↩</span>
+        <span>Return to the Ringworld</span>
+      </button>
+    </div>
+
+    <!-- Projected in-world landmark beacons -->
+    <div class="beacons" id="beacons">
+      <button type="button" class="beacon" data-station="about"><i></i><span>01 · The Observatory</span></button>
+      <button type="button" class="beacon" data-station="skills"><i></i><span>02 · The Array</span></button>
+      <button type="button" class="beacon" data-station="projects"><i></i><span>03 · The Archive of Gates</span></button>
+      <button type="button" class="beacon" data-station="experience"><i></i><span>04 · The Waystones</span></button>
+      <button type="button" class="beacon" data-station="contact"><i></i><span>05 · The Relay</span></button>
+    </div>
+
+    <!-- Diegetic Sci-Fi Architectural Terminals mounted beside each monument -->
+    <main id="holos">
+      <div class="static-notice" role="status">
+        <strong>Lightweight view</strong>
+        <p>The 3D world is unavailable or was skipped. Explore the résumé below, or <a href="./ringworld.html">try the 3D experience again</a>.</p>
+      </div>
+      <!-- 01 · ABOUT — THE OBSERVATORY -->
+      <article class="holo" data-station="about" id="about" aria-hidden="true">
+        <header class="holo__bar">
+          <span class="holo__code">TERMINAL // SEC-01 · ARC 00.0°</span>
+          <span class="holo__status"><i></i>OPEN TO WORK</span>
+        </header>
+        <div class="holo__head">
+          <p class="holo__kicker">01 · About &amp; Chronicle</p>
+          <h2 class="holo__title">The <em>Observatory</em></h2>
+          <p class="holo__role-line">Shayan Mirkhani — Web Designer · SEO Specialist · Digital Marketer</p>
+        </div>
+        <div class="holo__body">
+          <p class="holo__lead">
+            I’m a web designer, SEO specialist and digital marketer who has led web design and digital marketing teams. I build WordPress
+            and Elementor sites with clean HTML and CSS, then grow them with SEO, Google Ads and content.
+          </p>
+          <div class="holo__metrics">
+            <div class="metric"><strong>4+</strong><span>Years in Field</span></div>
+            <div class="metric"><strong>3</strong><span>Workplaces</span></div>
+            <div class="metric"><strong>6</strong><span>Live Websites</span></div>
+            <div class="metric"><strong>3</strong><span>Languages</span></div>
+          </div>
+          <div class="holo__split">
+            <div>
+              <h3 class="holo__subhead">Seven Guiding Principles</h3>
+              <ul class="chip-list">
+                <li>Honesty</li>
+                <li>Honor</li>
+                <li>Loyalty</li>
+                <li>Punctuality</li>
+                <li>Courage</li>
+                <li>Hard Work</li>
+                <li>Firm Moral Code</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="holo__subhead">Languages Spoken</h3>
+              <ul class="lang-list">
+                <li><span>English</span><em>Professional · 85%</em></li>
+                <li><span>Russian</span><em>Basic · 30%</em></li>
+                <li><span>Japanese</span><em>Basic · 25%</em></li>
+              </ul>
+            </div>
+          </div>
+          <footer class="holo__foot">
+            <button type="button" class="holo__action" data-go-next="2">Proceed to The Array →</button>
+            <button type="button" class="holo__back" data-return>Orbital Overlook</button>
+          </footer>
+        </div>
+      </article>
+
+      <!-- 02 · SKILLS — THE ARRAY -->
+      <article class="holo" data-station="skills" id="skills" aria-hidden="true">
+        <header class="holo__bar">
+          <span class="holo__code">TERMINAL // SEC-02 · ARC +05.0°</span>
+          <span class="holo__status">10 RESONANCE PYLONS ONLINE</span>
+        </header>
+        <div class="holo__head">
+          <p class="holo__kicker">02 · Skills &amp; Instrumentation</p>
+          <h2 class="holo__title">The <em>Array</em></h2>
+          <p class="holo__role-line">Three Constellations · Every Pylon Scaled to Real-Project Mastery</p>
+        </div>
+        <div class="holo__body">
+          <div class="constellation-grid">
+            <section class="constellation">
+              <header><h4>Web Architecture</h4><span>83 AVG</span></header>
+              <ul class="skill-bars">
+                <li><div class="skill-bars__row"><b>WordPress</b><span>88%</span></div><i style="--p: 88%"></i></li>
+                <li><div class="skill-bars__row"><b>Elementor</b><span>85%</span></div><i style="--p: 85%"></i></li>
+                <li><div class="skill-bars__row"><b>HTML / CSS</b><span>80%</span></div><i style="--p: 80%"></i></li>
+                <li><div class="skill-bars__row"><b>Schema</b><span>78%</span></div><i style="--p: 78%"></i></li>
+              </ul>
+            </section>
+            <section class="constellation">
+              <header><h4>Search (SEO)</h4><span>80 AVG</span></header>
+              <ul class="skill-bars">
+                <li><div class="skill-bars__row"><b>SEO</b><span>90%</span></div><i style="--p: 90%"></i></li>
+                <li><div class="skill-bars__row"><b>Search Console</b><span>85%</span></div><i style="--p: 85%"></i></li>
+                <li><div class="skill-bars__row"><b>Screaming Frog</b><span>76%</span></div><i style="--p: 76%"></i></li>
+                <li><div class="skill-bars__row"><b>Moz Keyword Tools</b><span>70%</span></div><i style="--p: 70%"></i></li>
+              </ul>
+            </section>
+            <section class="constellation constellation--wide">
+              <header><h4>Digital Marketing</h4><span>79 AVG</span></header>
+              <ul class="skill-bars skill-bars--two">
+                <li><div class="skill-bars__row"><b>Digital Marketing</b><span>82%</span></div><i style="--p: 82%"></i></li>
+                <li><div class="skill-bars__row"><b>Google Ads</b><span>75%</span></div><i style="--p: 75%"></i></li>
+              </ul>
+            </section>
+          </div>
+          <footer class="holo__foot">
+            <button type="button" class="holo__action" data-go-next="3">Proceed to Archive Gates →</button>
+            <button type="button" class="holo__back" data-return>Orbital Overlook</button>
+          </footer>
+        </div>
+      </article>
+
+      <!-- 03 · PROJECTS — THE ARCHIVE OF GATES -->
+      <article class="holo" data-station="projects" id="projects" aria-hidden="true">
+        <header class="holo__bar">
+          <span class="holo__code">TERMINAL // SEC-03 · ARC +10.1°</span>
+          <span class="holo__status">06 PORTAL APERTURES ACTIVE</span>
+        </header>
+        <div class="holo__head">
+          <p class="holo__kicker">03 · Selected Websites</p>
+          <h2 class="holo__title">The Archive of <em>Gates</em></h2>
+          <p class="holo__role-line">Six Live Domains Raised, Administrated &amp; Ranked</p>
+        </div>
+        <div class="holo__body">
+          <div class="gate-grid">
+            <a class="gate-card" href="https://pooyansport.com/" target="_blank" rel="noopener">
+              <span class="gate-card__num">GATE I</span>
+              <strong>pooyansport.com <i>↗</i></strong>
+              <p>Sportswear store: design &amp; search optimization.</p>
+              <small>SEO Consultant · Website Admin</small>
+            </a>
+            <a class="gate-card" href="https://aidbax.ir/" target="_blank" rel="noopener">
+              <span class="gate-card__num">GATE II</span>
+              <strong>aidbax.ir <i>↗</i></strong>
+              <p>Website &amp; search presence for digital marketing group.</p>
+              <small>Head of Web Design · SEO Consultant</small>
+            </a>
+            <a class="gate-card" href="https://newabzar.com/" target="_blank" rel="noopener">
+              <span class="gate-card__num">GATE III</span>
+              <strong>newabzar.com <i>↗</i></strong>
+              <p>Online store website design project.</p>
+              <small>Web Designer</small>
+            </a>
+            <a class="gate-card" href="https://abzaramini.com/" target="_blank" rel="noopener">
+              <span class="gate-card__num">GATE IV</span>
+              <strong>abzaramini.com <i>↗</i></strong>
+              <p>Storefront design and ongoing site administration.</p>
+              <small>Web Designer · Site Admin</small>
+            </a>
+            <a class="gate-card" href="https://bestabzar1.ir/" target="_blank" rel="noopener">
+              <span class="gate-card__num">GATE V</span>
+              <strong>bestabzar1.ir <i>↗</i></strong>
+              <p>Website design and technical administration.</p>
+              <small>Web Designer · Site Admin</small>
+            </a>
+            <a class="gate-card" href="https://takabzarplus.ir/" target="_blank" rel="noopener">
+              <span class="gate-card__num">GATE VI</span>
+              <strong>takabzarplus.ir <i>↗</i></strong>
+              <p>Website design and full administration.</p>
+              <small>Web Designer · Site Admin</small>
+            </a>
+          </div>
+          <footer class="holo__foot">
+            <button type="button" class="holo__action" data-go-next="4">Proceed to The Waystones →</button>
+            <button type="button" class="holo__back" data-return>Orbital Overlook</button>
+          </footer>
+        </div>
+      </article>
+
+      <!-- 04 · EXPERIENCE — THE WAYSTONES -->
+      <article class="holo" data-station="experience" id="experience" aria-hidden="true">
+        <header class="holo__bar">
+          <span class="holo__code">TERMINAL // SEC-04 · ARC +15.3°</span>
+          <span class="holo__status">CHRONICLE 2022 — 2025</span>
+        </header>
+        <div class="holo__head">
+          <p class="holo__kicker">04 · Career Trajectory</p>
+          <h2 class="holo__title">The <em>Waystones</em></h2>
+          <p class="holo__role-line">Three Ascending Monoliths · Concurrent Leadership &amp; Execution</p>
+        </div>
+        <div class="holo__body">
+          <ol class="waystone-list">
+            <li>
+              <div class="waystone-list__meta">
+                <span>STELE III · SEP 2023 – MAY 2025</span>
+                <em>1 yr 9 mo</em>
+              </div>
+              <h3>firstt Mobalan Group</h3>
+              <p>Head of Digital Marketing · Content Specialist · Web Designer</p>
+            </li>
+            <li>
+              <div class="waystone-list__meta">
+                <span>STELE II · MAR 2022 – OCT 2023</span>
+                <em>1 yr 8 mo</em>
+              </div>
+              <h3>Pooyan Sport — Sportswear Store</h3>
+              <p>SEO Consultant · Website Admin</p>
+            </li>
+            <li>
+              <div class="waystone-list__meta">
+                <span>STELE I · FEB 2022 – OCT 2023</span>
+                <em>1 yr 9 mo</em>
+              </div>
+              <h3>Aidbax Digital Marketing Group</h3>
+              <p>Head of Web Design · SEO Consultant</p>
+            </li>
+          </ol>
+          <footer class="holo__foot">
+            <button type="button" class="holo__action" data-go-next="5">Proceed to The Relay →</button>
+            <button type="button" class="holo__back" data-return>Orbital Overlook</button>
+          </footer>
+        </div>
+      </article>
+
+      <!-- 05 · CONTACT — THE RELAY -->
+      <article class="holo" data-station="contact" id="contact" aria-hidden="true">
+        <header class="holo__bar">
+          <span class="holo__code">TERMINAL // SEC-05 · ARC +20.6°</span>
+          <span class="holo__status"><i></i>CARRIER BEAM LOCKED</span>
+        </header>
+        <div class="holo__head">
+          <p class="holo__kicker">05 · Deep-Space Transmission</p>
+          <h2 class="holo__title">The <em>Relay</em></h2>
+          <p class="holo__role-line">Direct Channels Across the Dark · Fast Response Guaranteed</p>
+        </div>
+        <div class="holo__body">
+          <div class="relay-channels">
+            <a class="relay-link" href="mailto:shynj2@gmail.com">
+              <span>ELECTRONIC MAIL</span>
+              <strong>shynj2@gmail.com</strong>
+              <i>→</i>
+            </a>
+            <a class="relay-link" href="https://t.me/shynj2" target="_blank" rel="noopener">
+              <span>TELEGRAM RELAY</span>
+              <strong>@shynj2</strong>
+              <i>↗</i>
+            </a>
+            <a class="relay-link" href="tel:+989229513128">
+              <span>DIRECT VOICE LINE</span>
+              <strong>0922 951 3128</strong>
+              <i>→</i>
+            </a>
+          </div>
+          <div class="realms-bar">
+            <h3 class="holo__subhead">Sister Worlds in This Portfolio</h3>
+            <div class="realms-links">
+              <a href="./">Ice &amp; Code</a>
+              <a href="./interstellar.html">Interstellar</a>
+              <a href="https://shynj2.github.io/shyn/japan.html" target="_blank" rel="noopener">Japanese Garden</a>
+              <a href="https://shynj2.github.io/shyn/cyber.html" target="_blank" rel="noopener">Cyberpunk</a>
+              <a href="https://shynj2.github.io/shyn/" target="_blank" rel="noopener">Minimal</a>
+              <a href="https://shynj2.github.io/shyn/game/" target="_blank" rel="noopener">Veyrath Game</a>
+            </div>
+          </div>
+          <footer class="holo__foot">
+            <button type="button" class="holo__back" data-return>Ascend to Orbital Overlook ↑</button>
+          </footer>
+        </div>
+      </article>
+    </main>
+
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <script type="module" src="/src/ringworld/main.ts"></script>
+  </body>
+</html>
