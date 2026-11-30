@@ -2,9 +2,8 @@ import { defineConfig } from 'vite';
 
 /**
  * Separate build for the Interstellar résumé (interstellar.html).
- * The main site uses vite-plugin-singlefile (single entry only), so this page gets its own
- * config. It writes into the same dist/ folder WITHOUT emptying it, so `npm run build`
- * produces both pages and the existing GitHub Pages workflow deploys them together.
+ * Writes the two space experiences into the existing dist/ folder without clearing the
+ * main site, so the GitHub Pages workflow deploys all three pages together.
  */
 export default defineConfig({
   base: './',
