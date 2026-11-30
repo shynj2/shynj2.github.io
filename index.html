@@ -22,32 +22,31 @@
     </style>
     <script>
       window.__soicErrors = [];
-      window.addEventListener('error', function (e) {
-        window.__soicErrors.push(String(e.message || e.error || e));
+      window.addEventListener('error', function (event) {
+        var target = event.target;
+        var detail = event.message || (target && (target.src || target.href)) || 'Unknown error';
+        window.__soicErrors.push(String(detail));
+      }, true);
+      window.addEventListener('unhandledrejection', function (event) {
+        window.__soicErrors.push('Promise: ' + String((event.reason && event.reason.message) || event.reason));
       });
-      window.addEventListener('unhandledrejection', function (e) {
-        window.__soicErrors.push('Promise: ' + String((e.reason && e.reason.message) || e.reason));
-      });
-      // If nothing rendered after a few seconds, show why (helps debug on real phones)
+      // Keep a useful escape route if a browser or network prevents the application from starting.
       setTimeout(function () {
         var root = document.getElementById('root');
-        if (root && root.children.length === 0) {
-          var d = document.createElement('pre');
-          d.style.cssText = 'white-space:pre-wrap;padding:16px;font:12px monospace;color:#ff9a7a';
-          d.textContent = 'Failed to start.\n' + (window.__soicErrors.join('\n') || 'No error captured (browser may be too old).') + '\n\n' + navigator.userAgent;
-          document.body.appendChild(d);
-        }
+        var fallback = document.getElementById('startup-fallback');
+        if (root && fallback && root.children.length === 0) fallback.hidden = false;
       }, 20000);
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Non-blocking fonts: if Google Fonts is slow or blocked, the site still starts with fallback fonts -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Cinzel+Decorative:wght@400;700;900&family=Inter:wght@300..800&family=JetBrains+Mono:wght@300..600&family=Noto+Sans+Runic&family=Share+Tech+Mono&family=Silkscreen&family=Vazirmatn:wght@300..900&family=Zen+Antique&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Cinzel+Decorative:wght@400;700;900&family=Inter:wght@300..800&family=JetBrains+Mono:wght@300..600&family=Noto+Sans+Runic&family=Share+Tech+Mono&family=Silkscreen&family=Vazirmatn:wght@300..900&family=Zen+Antique&display=swap" /></noscript>
   </head>
   <body>
     <div id="root"></div>
-    <noscript style="color:#bfeaff;padding:16px;display:block">JavaScript is required.</noscript>
+    <div id="startup-fallback" hidden style="max-width:42rem;margin:12vh auto;padding:2rem;font:16px/1.7 system-ui,sans-serif">
+      <h1>Shayan Mirkhani</h1>
+      <p>The interactive portfolio could not start. Please reload the page, or open the Ringworld directly.</p>
+      <p>بارگذاری رزومهٔ تعاملی انجام نشد. صفحه را دوباره بارگذاری کنید یا مستقیماً وارد جهان حلقه‌ای شوید.</p>
+      <p><a href="" style="color:#bfeaff">Reload · بارگذاری دوباره</a> &nbsp; <a href="./ringworld.html" style="color:#bfeaff">Ringworld · جهان حلقه‌ای</a></p>
+    </div>
+    <noscript style="color:#bfeaff;padding:16px;display:block">JavaScript is required. <a href="./ringworld.html?view=static" style="color:#bfeaff">Open the lightweight Ringworld résumé</a>.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
