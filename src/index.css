@@ -775,3 +775,21 @@ html[lang="fa"] .vey-sub {
     animation: none !important;
   }
 }
+
+/* ---- V · Ringworld: a portal within the same living scene ---- */
+.realm-ringworld {
+  --accent: #e9aa73;
+  --accent-2: #ffe2be;
+}
+.ringworld-frame {
+  padding: 10px;
+  border: 1px solid rgba(233, 170, 115, 0.36);
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgba(45, 29, 31, 0.82), rgba(8, 10, 16, 0.86));
+  box-shadow: 0 28px 80px -35px rgba(0, 0, 0, 0.95), 0 0 45px -25px rgba(233, 170, 115, 0.45);
+  transition: border-color 0.7s, transform 0.7s;
+}
+.ringworld-frame:hover {
+  border-color: rgba(255, 218, 177, 0.8);
+  transform: translateY(-4px);
+}
